@@ -1,0 +1,15 @@
+{
+  "name": "opol-web-form-guide",
+  "version": "1.0.0",
+  "description": "Build Your First Web Form: student guide with login, progress saving, Code Lab and teacher dashboard",
+  "scripts": {
+    "build": "python3 guide_src/build_site.py",
+    "dev:local": "node dev-server.mjs",
+    "test:api": "node test_api.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.9"
+  },
+  "private": true,
+  "type": "module"
+}

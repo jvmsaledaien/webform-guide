@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Teacher page · Web Form Guide</title>
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="stylesheet" href="/assets/teacher.css">
+</head>
+<body class="teacher">
+<div id="tLogin" class="t-login">
+  <h2 style="margin-top:0">Teacher page</h2>
+  <p class="small">See every student's progress and saved code. Students cannot open this page's data without the teacher password.</p>
+  <form id="tForm">
+    <input id="tPass" type="password" placeholder="Teacher password" autocomplete="current-password">
+    <button class="btn" type="submit" style="width:100%">Open dashboard</button>
+    <p id="tMsg" class="small bad" role="alert"></p>
+  </form>
+  <a href="/">← Back to the student site</a>
+</div>
+
+<div id="tApp" hidden>
+  <div class="t-head"><h1>📊 Teacher dashboard · Build Your First Web Form</h1>
+    <button class="btn alt" id="tRefresh" type="button">↻ Refresh</button>
+    <button class="btn alt" id="tCsv" type="button">⬇ CSV</button>
+    <button class="btn gray" id="tOut" type="button">Log out</button></div>
+  <div class="t-wrap">
+    <div class="t-cards" id="tCards"></div>
+    <div class="t-tools">
+      <input id="tSearch" type="search" placeholder="Search name or username">
+      <select id="tSection" aria-label="Section"><option value="">All sections</option></select>
+      <span class="small" id="tUpdated"></span>
+    </div>
+    <div class="t-tools">
+      <button class="btn" id="tImpBtn" type="button">＋ Import class list</button>
+      <label class="chk-inline"><input type="checkbox" id="tReg"> Let students create their own accounts</label>
+    </div>
+    <section id="tImport" class="t-imp" hidden>
+      <h3 style="margin-top:0">Import your class list</h3>
+      <p class="small">Each student gets an account. <b>Username and password are both the student ID</b> until they change the password. Paste rows from Excel or Google Sheets, or choose a CSV file. Columns: <b>Student ID, Name, Section</b> (Section is optional). You may also have separate Last name and First name columns.</p>
+      <div class="imp-grid">
+        <label>CSV or text file<input id="impFile" type="file" accept=".csv,.txt,.tsv,text/csv,text/plain"></label>
+        <label>Section for rows without one<input id="impSection" type="text" maxlength="30" placeholder="e.g. BSIT 1-A"></label>
+      </div>
+      <label class="mefield" style="max-width:none">Or paste the list here
+        <textarea id="impText" rows="6" spellcheck="false" placeholder="2024-0001, Cruz, Ana, BSIT 1-A&#10;2024-0002, Reyes, Ben, BSIT 1-A"></textarea></label>
+      <label class="chk-inline"><input type="checkbox" id="impUpdate"> Also update names and sections of students who already have accounts (passwords and progress are never touched)</label>
+      <div class="t-actions"><button class="btn alt" id="impCheck" type="button">Check list</button><button class="btn" id="impGo" type="button" disabled>Import</button><a href="#" id="impTpl" class="small">Download blank template</a></div>
+      <p class="small">Tip: if Excel removes leading zeros from IDs (0012345 becomes 12345), format the ID column as Text first.</p>
+      <div id="impOut"></div>
+    </section>
+    <div class="t-tablewrap"><table class="t-table" id="tTable"><thead></thead><tbody></tbody></table></div>
+    <p class="small" id="tEmpty" hidden>No students yet. Share the site link and the class code with your students.</p>
+    <div class="t-insights">
+      <section><h3>🧩 Hardest checkpoint questions</h3><ol id="tHard"></ol><p class="small">Lowest percentage correct among students who checked that set.</p></section>
+      <section><h3>🚧 Where students are stuck</h3><ol id="tStuck"></ol><p class="small">Steps with the fewest ticked "done when" boxes.</p></section>
+    </div>
+  </div>
+</div>
+<div id="tDetail" class="t-detail" hidden></div>
+<script src="/assets/preview.js"></script>
+<script src="/assets/data.js"></script>
+<script src="/assets/teacher.js"></script>
+</body>
+</html>

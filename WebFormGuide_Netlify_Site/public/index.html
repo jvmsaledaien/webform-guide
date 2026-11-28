@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142b59">
+<title>Build Your First Web Form · IT101 · IT102 · IT103</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/vendor/codemirror/codemirror.css">
+<link rel="stylesheet" href="/vendor/codemirror/material-darker.css">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body data-tab="guide">
+<div id="splash" class="splash">Loading…</div>
+
+<div id="auth" class="auth" hidden>
+  <div class="auth-card">
+    <h1>Build Your First Web Form</h1>
+    <p class="sub">IT101 · IT102 · IT103 · Opol Community College</p>
+    <div class="auth-tabs" id="authTabs" hidden><button type="button" data-m="login" class="on">Log in</button><button type="button" data-m="register">New student</button></div>
+    <form id="authForm" autocomplete="on">
+      <label class="f reg-only" for="aName" hidden>Full name</label>
+      <input class="reg-only" id="aName" type="text" maxlength="60" autocomplete="name" placeholder="e.g. Maria Santos" hidden>
+      <label class="f reg-only" for="aSection" hidden>Section / class</label>
+      <input class="reg-only" id="aSection" type="text" maxlength="30" autocomplete="off" placeholder="e.g. BSIT 1-A" hidden>
+      <p class="idhint" id="idHint">First time? Your <b>username</b> and your <b>password</b> are both your <b>student ID number</b>.</p>
+      <label class="f" for="aUser" id="aUserLbl">Student ID (username)</label>
+      <input id="aUser" type="text" maxlength="30" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="your student ID number">
+      <label class="f" for="aPass">Password</label>
+      <input id="aPass" type="password" maxlength="72" autocomplete="current-password" placeholder="student ID, or your own password">
+      <label class="chk"><input id="aShow" type="checkbox"> <span>Show password</span></label>
+      <label class="f reg-only code-only" for="aCode" hidden>Class code</label>
+      <input class="reg-only code-only" id="aCode" type="text" maxlength="40" autocomplete="off" autocapitalize="none" placeholder="given by your instructor" hidden>
+      <label class="chk reg-only" hidden><input id="aConsent" type="checkbox"> <span>I agree that my name, section, progress and practice code are saved so my instructor can see how I am doing (Data Privacy Act of 2012, RA 10173). I will not type private information such as my home address or passwords from other accounts.</span></label>
+      <button class="btn wide" id="authGo" type="submit">Log in</button>
+      <p class="auth-msg" id="authMsg" role="alert"></p>
+    </form>
+    <p class="hint2">Forgot your password? Ask your instructor to reset it back to your student ID. Use a password you can remember. Log out if you share a phone.</p>
+    <a class="teacher-link" href="/teacher.html">Instructor? Open the teacher page</a>
+  </div>
+</div>
+
+<div id="appwrap" hidden>
+  <div id="pwBanner" class="pwbanner" hidden><span>⚠️ Your password is still your student ID. Anyone who knows your ID can open your account.</span><button type="button" class="btn" id="pwBannerGo">Change it now</button></div>
+  <div id="tabbar">
+    <span class="brand-mini">IT101·102·103</span>
+    <nav aria-label="Main">
+      <button type="button" class="tb on" data-tab="guide">📘 Guide</button>
+      <button type="button" class="tb" data-tab="lab">💻 Code Lab</button>
+      <button type="button" class="tb" data-tab="me">👤 <span id="hello">Me</span></button>
+    </nav>
+    <button type="button" id="syncpill" class="syncpill" title="Tap to save now"></button>
+  </div>
+
+  <div class="pane" id="pane-guide">
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">IT101 · IT102 · IT103 · One project, three courses</div>
+    <h1>Build Your First Web Form</h1>
+    <p>Follow one real project from a paper sketch to a working order form that checks input, computes fees and protects privacy. You do everything on your phone. At every step you will see how your three courses fit together.</p>
+    <div class="meta"><span>10 steps</span><span>Runs on your phone</span><span>Saves your progress</span><span>16 automatic tests</span><span>7 checkpoints</span></div>
+  </div>
+</header>
+
+<div class="progress"><div class="progress-inner"><span>Progress</span><div class="bar"><i id="pfill"></i></div><b id="ptext">Checkpoints: 0 / 7</b></div></div>
+
+<main>
+<nav aria-label="Contents">
+  <h2>Your 10 steps</h2>
+  <ol class="toc"><li><a href="#step0"><b>0</b> Plan on paper and make it yours</a></li><li><a href="#step1"><b>1</b> Build the skeleton</a></li><li><a href="#step2"><b>2</b> Add the form controls</a></li><li><a href="#step3"><b>3</b> Style it for phones</a></li><li><a href="#step4"><b>4</b> Make it think: read values and compute</a></li><li><a href="#step5"><b>5</b> Validate: reject bad input</a></li><li><a href="#step6"><b>6</b> Make decisions: fees, payment and the receipt</a></li><li><a href="#step7"><b>7</b> Make it smart: live total and hidden address</a></li><li><a href="#step8"><b>8</b> Protect it: privacy and safe output</a></li><li><a href="#step9"><b>9</b> Test it (16 automatic tests)</a></li><li><a href="#step10"><b>10</b> Launch and share</a></li><li><a href="#finish"><b>✓</b> Finish: submit your work</a></li></ol>
+</nav>
+
+<section id="intro">
+  <div class="kicker">Start here</div>
+  <h2>What you will build</h2>
+  <p>You will build the online order form of a small shop. A customer types a name and mobile number, chooses a product and quantity, picks pickup or delivery, chooses how to pay, then gets a receipt. <b>This is a working preview. Try it now</b>, then build it yourself.</p>
+  <div class="lab preview" data-src="8" data-h="620" data-title="Preview of the finished form" data-nosrc="1"></div>
+  <h3>Why three courses in one project?</h3>
+  <div class="conn">
+    <div class="cc it101"><div class="cl"><span class="chip it101">IT101 · Introduction to Computing</span></div><p><b>The plan and the people.</b> Systems development, input-process-output, ethics, and how software is tested and delivered.</p></div>
+    <div class="cc it102"><div class="cl"><span class="chip it102">IT102 · IT Fundamentals</span></div><p><b>The machine, the data and the network.</b> Devices, files, data types, the internet, and staying secure.</p></div>
+    <div class="cc it103"><div class="cl"><span class="chip it103">IT103 · Programming 1</span></div><p><b>The code.</b> HTML, CSS and JavaScript that make the plan real.</p></div>
+  </div>
+  <div class="callout good"><strong class="t">The big idea:</strong> real software is never made by one subject. Someone plans it, someone understands the machines and the data, and someone writes the code. In this project, <b>you are all three</b>.</div>
+  <h3>How to use this page</h3>
+  <ul>
+    <li><b>Edit and run.</b> Every dark box is a live editor. Change the code, press <b>Run</b>, and the form appears next to it (or below it on a phone). <b>Reset</b> brings back the original. You cannot break anything.</li>
+    <li><b>Read "What changed".</b> Each step keeps the previous code and adds a little. The green lines show what is new.</li>
+    <li><b>Run checks.</b> From Step 4 on, press <b>Run checks</b> and the page tests your form like a customer would.</li>
+    <li><b>Answer the orange checkpoints</b> on your own first, then press <b>Check my answers</b>.</li>
+    <li><b>Your work saves itself.</b> Look for <b>✓ Saved</b> at the top. If your signal drops, it keeps your work on your phone and saves it later.</li>
+    <li><b>Want to practice freely?</b> Open the <b>Code Lab</b> tab. Every code box in this guide also has an <b>Open in Code Lab</b> button.</li>
+  </ul>
+</section>
+
+<section id="step0" class="step">
+  <div class="kicker">Step 0 of 10</div>
+  <h2>Plan on paper and make it yours</h2>
+  <p class="lead">Good builders think first. You need only paper and a pen for this part.</p>
+  <div class="conn">
+    <div class="cc it101"><div class="cl"><span class="chip it101">IT101 · Introduction to Computing</span></div><p>The <b>System Development Life Cycle</b> starts with <b>planning and analysis</b>: find out what the system must do (<em>requirements</em>), then <b>design</b> it with a <em>flowchart</em> and a <em>wireframe</em>.</p></div>
+    <div class="cc it102"><div class="cl"><span class="chip it102">IT102 · IT Fundamentals</span></div><p>Who are the <b>users</b> and what <b>devices</b> do they have? Our users have <b>phones only</b>. What <b>data</b> will we collect, and how sensitive is it?</p></div>
+    <div class="cc it103"><div class="cl"><span class="chip it103">IT103 · Programming 1</span></div><p>Decide the <b>inputs</b>, the <b>rules</b> and the <b>outputs</b> now, so the code in the next steps is easy to write.</p></div>
+  </div>
+
+  <h3>A. Requirements: what must the form do?</h3>
+  <p>Copy this list on paper, and add one more requirement of your own.</p>
+  <ol class="req">
+    <li>The customer enters a <b>name</b> (it cannot be empty).</li>
+    <li>The <b>mobile number</b> has 11 digits and starts with <code>09</code>.</li>
+    <li>The customer chooses <b>one</b> of three products.</li>
+    <li>The <b>quantity</b> is a whole number from 1 to 20.</li>
+    <li><b>Pickup or delivery.</b> Delivery needs an address.</li>
+    <li>Pickup is free. Delivery is <b>PHP 40</b>, and <b>free from PHP 500</b>.</li>
+    <li>Payment is <b>cash</b> or <b>GCash</b>.</li>
+    <li>The customer must <b>confirm</b> the order.</li>
+    <li>The system shows a <b>receipt</b> with an order number and total, and <b>hides</b> most of the mobile number.</li>
+    <li>It must work on a <b>phone</b>.</li>
+  </ol>
+
+  <h3>B. Flowchart: how does the form decide?</h3>
+  <p>Redraw this flowchart on paper. Use a rectangle for steps, an oval for start and end, and a <b>diamond</b> for every yes/no question.</p>
+  <div class="fc">
+    <div class="fc-end">Start</div><div class="fc-ar">↓</div>
+    <div class="fc-box">Customer fills in the form and presses <b>Place order</b></div><div class="fc-ar">↓</div>
+    <div class="fc-dec"><span>Is anything missing or wrong?</span></div>
+    <div class="fc-side"><b>Yes</b> → show an error message and stop. The customer fixes it.</div><div class="fc-ar">↓ <small>No</small></div>
+    <div class="fc-box">Subtotal = price × quantity</div><div class="fc-ar">↓</div>
+    <div class="fc-dec"><span>Delivery and subtotal under 500?</span></div>
+    <div class="fc-side"><b>Yes</b> → fee is PHP 40. <b>No</b> → fee is PHP 0.</div><div class="fc-ar">↓</div>
+    <div class="fc-box">Total = subtotal + fee</div><div class="fc-ar">↓</div>
+    <div class="fc-box">Show the receipt with a masked mobile number</div><div class="fc-ar">↓</div>
+    <div class="fc-end">End</div>
+  </div>
+
+  <h3>C. Wireframe: sketch the phone screen</h3>
+  <p>Draw a tall rectangle (your phone) and put these items in order, top to bottom. Draw boxes for inputs.</p>
+  <div class="wire">
+    <div class="w-h">Shop name</div><div class="w-t">Today's prices (3 lines)</div>
+    <div class="w-i">Your name</div><div class="w-i">Mobile number</div><div class="w-i">Product ▾</div><div class="w-i">Quantity</div>
+    <div class="w-r">◉ Pickup &nbsp; ○ Delivery</div><div class="w-i">Address (only for delivery)</div><div class="w-i">Payment ▾</div>
+    <div class="w-r">☐ I confirm my order</div><div class="w-b">Place order</div><div class="w-t">Message / receipt appears here</div>
+  </div>
+  <div class="callout"><strong class="t">Take a photo of your paper plan.</strong> You will submit it at the end (requirements, flowchart and wireframe on one or two pages).</div>
+
+  <h3>D. Make it yours</h3>
+  <p>Give the project your own shop and three products. <b>Metro Mart</b> is just the example. Your details are saved to your account, so you can continue on any phone.</p>
+  <div class="panel" id="personal">
+    <div class="pgrid">
+      <label>Your name<input id="pName" type="text" maxlength="30" autocomplete="off" placeholder="e.g. Maria Santos"></label>
+      <label>Shop name<input id="pShop" type="text" maxlength="30" autocomplete="off" placeholder="e.g. Metro Mart"></label>
+    </div>
+    <div class="pgrid3">
+      <label>Product 1<input id="pI1" type="text" maxlength="30" autocomplete="off"></label><label>Price (PHP)<input id="pP1" type="text" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+      <label>Product 2<input id="pI2" type="text" maxlength="30" autocomplete="off"></label><label>Price (PHP)<input id="pP2" type="text" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+      <label>Product 3<input id="pI3" type="text" maxlength="30" autocomplete="off"></label><label>Price (PHP)<input id="pP3" type="text" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+    </div>
+    <div class="cp-actions"><button class="btn" type="button" id="pApply">Use these details</button><button class="btn gray" type="button" id="pReset">Back to Metro Mart</button></div>
+    <p id="pmsg" class="small" role="status"></p>
+    <p class="small">Prices must be whole numbers from 1 to 999. Pressing the button refreshes every code box below. If you had edited a code box, it goes back to the starting code.</p>
+  </div>
+</section>
+<div class="cp" id="cp1"></div>
+
+
+<section id="step1" class="step">
+  <div class="kicker">Step 1 of 10</div>
+  <h2>Build the skeleton</h2>
+  <p class="lead">A web page is just a text file. Start with the parts every page needs.</p>
+  <div class="conn"><div class="cc it101"><div class="cl"><span class="chip it101">IT101 · Introduction to Computing</span></div><p>An <b>application</b> is software that does a job for people. Our job: take orders. The page is saved as a <b>file</b> with the extension <code>.html</code>.</p></div><div class="cc it102"><div class="cl"><span class="chip it102">IT102 · IT Fundamentals</span></div><p>Your phone's <b>browser</b> is application software. The <b>operating system</b> runs it, and the browser reads your HTML file and draws it on the screen.</p></div><div class="cc it103"><div class="cl"><span class="chip it103">IT103 · Programming 1</span></div><p><b>HTML structure</b>: <code>&lt;head&gt;</code> holds information about the page, <code>&lt;body&gt;</code> holds what people see. We also use a heading and a list.</p></div></div>
+  <h3>What to do</h3>
+  
+<p>Every page starts the same way. Read the code and find these parts:</p>
+<ol>
+  <li><code>&lt;!DOCTYPE html&gt;</code> tells the browser: "this is a modern HTML page".</li>
+  <li><code>&lt;meta name="viewport"...&gt;</code> makes the page fit a phone screen (we will see why in Step 3).</li>
+  <li><code>&lt;title&gt;</code> is the text on the browser tab.</li>
+  <li><code>&lt;body&gt;</code> has a heading (<code>h1</code>), a paragraph (<code>p</code>) and a list (<code>ul</code>) of today's prices.</li>
+</ol>
+<p><b>Predict first:</b> if you change the text inside <code>&lt;h1&gt;</code>, what changes on the right? Try it, then press <b>Run</b>.</p>
+
+  <div class="lab" data-src="1" data-h="300" data-title="Step 1 code · edit and run" data-hint="add a fourth line to the price list, and change the paragraph text."></div>
+  
+  <h3>You are done when…</h3>
+  <div class="donebox"><label class="done"><input type="checkbox" data-k="s1-0"> <span>I pressed Run and saw my shop name and prices.</span></label><label class="done"><input type="checkbox" data-k="s1-1"> <span>I changed the heading or a price and ran it again.</span></label><label class="done"><input type="checkbox" data-k="s1-2"> <span>I can point to the <code>head</code> and the <code>body</code> in the code.</span></label></div>
+</section>
+
+
+<section id="step2" class="step">
+  <div class="kicker">Step 2 of 10</div>
+  <h2>Add the form controls</h2>
+  <p class="lead">Give customers places to type, choose and tick.</p>
+  <div class="conn"><div class="cc it101"><div class="cl"><span class="chip it101">IT101 · Introduction to Computing</span></div><p>Every system follows <b>Input → Process → Output</b>. A form is the <b>input</b> part. Good input design asks only for what the process needs.</p></div><div class="cc it102"><div class="cl"><span class="chip it102">IT102 · IT Fundamentals</span></div><p>The data your phone collects has <b>types</b>: text (name), numbers (quantity), choices (pickup or delivery). Your touchscreen and keyboard are the <b>input devices</b>.</p></div><div class="cc it103"><div class="cl"><span class="chip it103">IT103 · Programming 1</span></div><p><b>Form controls</b> (<code>input</code>, <code>select</code>, <code>textarea</code>, radio, checkbox), <b>labels</b> connected with <code>for</code> and <code>id</code>, and the <code>name</code> that groups radio buttons.</p></div></div>
+  <h3>What to do</h3>
+  
+<p>Now the page has a <code>&lt;form&gt;</code>. Look for these control types:</p>
+<div class="tablewrap"><table>
+<tr><th>Control</th><th>Used for</th></tr>
+<tr><td><code>type="text"</code></td><td>Name</td></tr>
+<tr><td><code>type="tel"</code></td><td>Mobile number (phones show a number keypad)</td></tr>
+<tr><td><code>&lt;select&gt;</code></td><td>Product and payment (one choice from a list)</td></tr>
+<tr><td><code>type="number"</code></td><td>Quantity, with <code>min</code> and <code>max</code></td></tr>
+<tr><td><code>type="radio"</code></td><td>Pickup or delivery (same <code>name</code>, so only one can be chosen)</td></tr>
+<tr><td><code>&lt;textarea&gt;</code></td><td>Delivery address</td></tr>
+<tr><td><code>type="checkbox"</code></td><td>"I confirm my order"</td></tr>
+</table></div>
+<p>Each <code>&lt;label for="mobile"&gt;</code> points to the input with <code>id="mobile"</code>. Tap a label and the matching box gets focus. That helps people with small screens and screen readers.</p>
+<div class="callout warn"><strong class="t">Notice:</strong> the form has <code>onsubmit="return false;"</code>. That tells the browser "do not reload the page when someone submits". It is only temporary, because in Step 4 JavaScript takes over. Try pressing <b>Place order</b> with the boxes empty: the browser's built-in <code>required</code> check complains. That is HTML-only validation.</div>
+
+  <div class="lab" data-src="2" data-h="640" data-title="Step 2 code · edit and run" data-hint="add a fourth payment option such as Maya. What do you change? (Hint: one new option line.)"></div>
+  <details class="diff"><summary>What changed from Step 1? <span class="small">(32 lines)</span></summary><pre class="difflines"><span class="dl add"><i>+</i><span class="tpl" data-raw="  &lt;form id=&quot;orderForm&quot; onsubmit=&quot;return false;&quot;&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;label for=&quot;custName&quot;&gt;Your name&lt;/label&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;input id=&quot;custName&quot; type=&quot;text&quot; placeholder=&quot;e.g. Juan Dela Cruz&quot; required&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;label for=&quot;mobile&quot;&gt;Mobile number&lt;/label&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;input id=&quot;mobile&quot; type=&quot;tel&quot; placeholder=&quot;09123456789&quot; required&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;label for=&quot;item&quot;&gt;Product&lt;/label&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;select id=&quot;item&quot; required&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      &lt;option value=&quot;&quot;&gt;-- Choose a product --&lt;/option&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      &lt;option value=&quot;%%P1%%&quot; data-name=&quot;%%I1%%&quot;&gt;%%I1%% – PHP %%P1%%&lt;/option&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      &lt;option value=&quot;%%P2%%&quot; data-name=&quot;%%I2%%&quot;&gt;%%I2%% – PHP %%P2%%&lt;/option&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      &lt;option value=&quot;%%P3%%&quot; data-name=&quot;%%I3%%&quot;&gt;%%I3%% – PHP %%P3%%&lt;/option&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;/select&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;label for=&quot;qty&quot;&gt;Quantity (1 to 20)&lt;/label&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;input id=&quot;qty&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;20&quot; value=&quot;1&quot; required&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;fieldset&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      &lt;legend&gt;How will you get it?&lt;/legend&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      &lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;method&quot; value=&quot;pickup&quot; checked&gt; Pickup&lt;/label&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      &lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;method&quot; value=&quot;delivery&quot;&gt; Delivery&lt;/label&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;/fieldset&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;div id=&quot;addressBox&quot;&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      &lt;label for=&quot;address&quot;&gt;Delivery address&lt;/label&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      &lt;textarea id=&quot;address&quot; rows=&quot;2&quot; placeholder=&quot;Purok, barangay, landmark&quot;&gt;&lt;/textarea&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;/div&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;label for=&quot;payment&quot;&gt;Payment&lt;/label&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;select id=&quot;payment&quot; required&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      &lt;option value=&quot;&quot;&gt;-- Choose payment --&lt;/option&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      &lt;option value=&quot;cash&quot;&gt;Cash&lt;/option&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      &lt;option value=&quot;gcash&quot;&gt;GCash&lt;/option&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;/select&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;label class=&quot;choice&quot;&gt;&lt;input id=&quot;agree&quot; type=&quot;checkbox&quot;&gt; I confirm my order details are correct.&lt;/label&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;button type=&quot;submit&quot;&gt;Place order&lt;/button&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="  &lt;/form&gt;"></span></span></pre><p class="small">Green lines were added. Red lines were replaced.</p></details>
+  <h3>You are done when…</h3>
+  <div class="donebox"><label class="done"><input type="checkbox" data-k="s2-0"> <span>I can see all the controls on the right.</span></label><label class="done"><input type="checkbox" data-k="s2-1"> <span>I tapped a label and the matching box was selected.</span></label><label class="done"><input type="checkbox" data-k="s2-2"> <span>I tried Pickup and Delivery: only one can be chosen at a time.</span></label></div>
+</section>
+<div class="cp" id="cp2"></div>
+
+<section id="step3" class="step">
+  <div class="kicker">Step 3 of 10</div>
+  <h2>Style it for phones</h2>
+  <p class="lead">Make it comfortable to use with a thumb.</p>
+  <div class="conn"><div class="cc it101"><div class="cl"><span class="chip it101">IT101 · Introduction to Computing</span></div><p><b>User interface design</b>: easy to read, easy to tap, consistent. We design for our real users: people on small phone screens.</p></div><div class="cc it102"><div class="cl"><span class="chip it102">IT102 · IT Fundamentals</span></div><p><b>Devices differ.</b> Phones have small touchscreens, so we use a single column, big tap areas, and the viewport tag so the browser does not zoom out.</p></div><div class="cc it103"><div class="cl"><span class="chip it103">IT103 · Programming 1</span></div><p><b>CSS</b>: selectors (<code>label</code>, <code>.choice</code>, <code>#msg</code>), the box model (<code>padding</code>, <code>border</code>), and <code>box-sizing</code>.</p></div></div>
+  <h3>What to do</h3>
+  
+<p>A <code>&lt;style&gt;</code> block now sits in the head. Read each rule like a sentence: <b>who</b> (selector) + <b>what</b> (property: value).</p>
+<ul>
+  <li><code>* { box-sizing: border-box; }</code> keeps padding inside the width, so boxes never spill off the screen.</li>
+  <li><code>body { max-width: 480px; margin: 0 auto; }</code> keeps the page in a neat centered column, even on a big screen.</li>
+  <li><code>input, select, textarea { width: 100%; font-size: 16px; padding: 12px; }</code> makes fields wide and tall enough for a finger.</li>
+  <li><code>[hidden] { display: none !important; }</code> will be useful in Step 7.</li>
+</ul>
+<p><b>Try this:</b> change the button color <code>#0f766e</code> to your shop's color, then change <code>max-width</code> to <code>300px</code> and watch the form shrink.</p>
+
+  <div class="lab" data-src="3" data-h="640" data-title="Step 3 code · edit and run" data-hint="give the form a bigger &lt;code&gt;border-radius&lt;/code&gt; and make the heading a different color."></div>
+  <details class="diff"><summary>What changed from Step 2? <span class="small">(20 lines)</span></summary><pre class="difflines"><span class="dl add"><i>+</i><span class="tpl" data-raw="  &lt;style&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    * { box-sizing: border-box; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    body { font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="           padding: 16px; background: #f3f5f9; color: #172033; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    h1 { margin: 0 0 4px; color: #142b59; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    h2 { font-size: 18px; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    ul { padding-left: 20px; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    form { background: #fff; border: 1px solid #dce2ec; border-radius: 12px; padding: 16px; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    label { display: block; margin: 12px 0 4px; font-weight: bold; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    input[type=&quot;text&quot;], input[type=&quot;tel&quot;], input[type=&quot;number&quot;], select, textarea {"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      width: 100%; padding: 12px; font-size: 16px;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      border: 1px solid #b8c0d0; border-radius: 8px; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    fieldset { border: 1px solid #dce2ec; border-radius: 8px; margin: 14px 0 0; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    .choice { display: flex; gap: 8px; align-items: center; margin: 0; padding: 8px 0; font-weight: normal; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    .choice input { width: 20px; height: 20px; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    button { width: 100%; margin-top: 16px; padding: 14px; font-size: 18px; font-weight: bold;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="             color: #fff; background: #0f766e; border: 0; border-radius: 10px; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    .small { color: #5b6475; font-size: 14px; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    [hidden] { display: none !important; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="  &lt;/style&gt;"></span></span></pre><p class="small">Green lines were added. Red lines were replaced.</p></details>
+  <h3>You are done when…</h3>
+  <div class="donebox"><label class="done"><input type="checkbox" data-k="s3-0"> <span>I changed at least one color.</span></label><label class="done"><input type="checkbox" data-k="s3-1"> <span>I changed a size (padding, font-size or max-width) and saw the difference.</span></label><label class="done"><input type="checkbox" data-k="s3-2"> <span>I can explain what the viewport tag is for.</span></label></div>
+</section>
+<div class="cp" id="cp3"></div>
+
+<section id="step4" class="step">
+  <div class="kicker">Step 4 of 10</div>
+  <h2>Make it think: read values and compute</h2>
+  <p class="lead">First JavaScript: read what the customer typed and show a total.</p>
+  <div class="conn"><div class="cc it101"><div class="cl"><span class="chip it101">IT101 · Introduction to Computing</span></div><p>This is the <b>Process</b> step of Input → Process → Output. An <b>algorithm</b> is a clear list of steps: read price, read quantity, multiply, show.</p></div><div class="cc it102"><div class="cl"><span class="chip it102">IT102 · IT Fundamentals</span></div><p>Computers treat <b>text and numbers differently</b>. A value typed in a box is stored as text. <code>"5" + "3"</code> joins text, but <code>5 + 3</code> adds numbers. The CPU follows your instructions one by one.</p></div><div class="cc it103"><div class="cl"><span class="chip it103">IT103 · Programming 1</span></div><p><b>DOM and events</b>: <code>getElementById</code>, <code>.value</code>, <code>Number()</code>, <code>addEventListener("submit", ...)</code>, <code>event.preventDefault()</code>, and <code>textContent</code>.</p></div></div>
+  <h3>What to do</h3>
+  
+<p>A <code>&lt;script&gt;</code> block appears at the bottom. Read it in this order: <b>(1)</b> find the elements, <b>(2)</b> wait for the <code>submit</code> event, <b>(3)</b> read the values, <b>(4)</b> calculate, <b>(5)</b> show the answer.</p>
+<div class="callout"><strong class="t">Why <code>Number()</code>?</strong> The product's <code>value</code> is the price, but it comes in as <em>text</em> (<code>"58"</code>). <code>Number("58")</code> turns it into the number <code>58</code> so we can multiply.</div>
+<p><b>Predict, then test:</b> press <b>Place order</b> <em>without</em> choosing a product. What total do you expect? You will see <code>Total: PHP 0</code>. The page accepted an order for nothing! That is a bug, and Step 5 fixes it.</p>
+
+  <div class="lab" data-src="4" data-h="640" data-title="Step 4 code · edit and run" data-tests="4" data-hint="show the quantity too, like &lt;code&gt;&quot;2 item(s). Total: PHP &quot; + total&lt;/code&gt;. Run the checks again."></div>
+  <details class="diff"><summary>What changed from Step 3? <span class="small">(17 lines)</span></summary><pre class="difflines"><span class="dl add"><i>+</i><span class="tpl" data-raw="    #msg { margin-top: 14px; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    .error   { background: #fdecea; color: #b3321f; border: 1px solid #b3321f; padding: 12px; border-radius: 8px; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    .success { background: #e9f7ef; color: #16734a; border: 1px solid #16734a; padding: 12px; border-radius: 8px; }"></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="  &lt;form id=&quot;orderForm&quot; onsubmit=&quot;return false;&quot;&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="  &lt;form id=&quot;orderForm&quot; novalidate&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="  &lt;div id=&quot;msg&quot; role=&quot;status&quot;&gt;&lt;/div&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="  &lt;script&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    const form = document.getElementById(&quot;orderForm&quot;);"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    const msg = document.getElementById(&quot;msg&quot;);"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    form.addEventListener(&quot;submit&quot;, function (event) {"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      event.preventDefault();"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const price = Number(document.getElementById(&quot;item&quot;).value);"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const qty = Number(document.getElementById(&quot;qty&quot;).value);"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      msg.className = &quot;success&quot;;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      msg.textContent = &quot;Total: PHP &quot; + price * qty;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    });"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="  &lt;/script&gt;"></span></span></pre><p class="small">Green lines were added. Red lines were replaced.</p></details>
+  <h3>You are done when…</h3>
+  <div class="donebox"><label class="done"><input type="checkbox" data-k="s4-0"> <span>I chose a product and got the correct total.</span></label><label class="done"><input type="checkbox" data-k="s4-1"> <span>I placed an order with no product and saw the bug.</span></label><label class="done"><input type="checkbox" data-k="s4-2"> <span>Press <b>Run checks</b> below. Test T1 passes.</span></label></div>
+</section>
+
+
+<section id="step5" class="step">
+  <div class="kicker">Step 5 of 10</div>
+  <h2>Validate: reject bad input</h2>
+  <p class="lead">Teach the form to say "no" politely.</p>
+  <div class="conn"><div class="cc it101"><div class="cl"><span class="chip it101">IT101 · Introduction to Computing</span></div><p><b>Data quality.</b> <em>Garbage in, garbage out (GIGO)</em>: bad input gives bad results. Systems check input before processing it. Error messages should say what is wrong and how to fix it.</p></div><div class="cc it102"><div class="cl"><span class="chip it102">IT102 · IT Fundamentals</span></div><p><b>Security begins at the door.</b> Systems that accept anything can be crashed, cheated or filled with junk. Checking input is basic safe computing.</p></div><div class="cc it103"><div class="cl"><span class="chip it103">IT103 · Programming 1</span></div><p><b>Functions that return true/false</b> (<code>isEmpty</code>, <code>isValidMobile</code>, <code>isValidQty</code>), <code>if</code> with <code>return</code>, and string methods <code>trim()</code>, <code>startsWith()</code>, <code>length</code>.</p></div></div>
+  <h3>What to do</h3>
+  
+<p>We moved each rule into a small function. Each function answers one yes/no question:</p>
+<pre><code>function isEmpty(text)      { return text.trim() === ""; }
+function isValidMobile(text){ return text.length === 11 &amp;&amp; text.startsWith("09")
+                                     &amp;&amp; Number.isInteger(Number(text)); }
+function isValidQty(n)      { return Number.isInteger(n) &amp;&amp; n &gt;= 1 &amp;&amp; n &lt;= 20; }</code></pre>
+<div class="callout warn"><strong class="t">Watch out:</strong> <code>Number("")</code> is <code>0</code>, not NaN. That is why the quantity check also tests the range (<code>n &gt;= 1</code>).</div>
+<p>In the submit handler, every check ends with <code>return;</code>. That stops the function, so a bad order never reaches the total. We also added <code>novalidate</code> to the form, so <em>our</em> messages appear instead of the browser's.</p>
+<p><b>Try to break it:</b> a name of only spaces, the mobile <code>0912</code>, the quantity <code>21</code>, <code>0</code> or <code>2.5</code>, and no product. Then run the checks.</p>
+
+  <div class="lab" data-src="5" data-h="700" data-title="Step 5 code · edit and run" data-tests="5" data-hint="change the quantity limit from 20 to 10 in &lt;b&gt;both&lt;/b&gt; the function and the form&#x27;s &lt;code&gt;max&lt;/code&gt;. Run checks: which test notices?"></div>
+  <details class="diff"><summary>What changed from Step 4? <span class="small">(27 lines)</span></summary><pre class="difflines"><span class="dl add"><i>+</i><span class="tpl" data-raw="    // ---- small helper functions (each one answers a yes/no question) ----"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    function isEmpty(text) {"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      return text.trim() === &quot;&quot;;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    function isValidMobile(text) {"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      return text.length === 11 &amp;&amp; text.startsWith(&quot;09&quot;) &amp;&amp; Number.isInteger(Number(text));"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    function isValidQty(n) {"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      return Number.isInteger(n) &amp;&amp; n &gt;= 1 &amp;&amp; n &lt;= 20;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    function showError(text) {"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      msg.className = &quot;error&quot;;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      msg.textContent = text;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    }"></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="      const price = Number(document.getElementById(&quot;item&quot;).value);"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const name = document.getElementById(&quot;custName&quot;).value;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const mobile = document.getElementById(&quot;mobile&quot;).value.trim();"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const itemEl = document.getElementById(&quot;item&quot;);"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const agreed = document.getElementById(&quot;agree&quot;).checked;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      if (isEmpty(name)) { showError(&quot;Please enter your name.&quot;); return; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      if (!isValidMobile(mobile)) { showError(&quot;Enter an 11-digit mobile number that starts with 09.&quot;); return; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      if (itemEl.value === &quot;&quot;) { showError(&quot;Please choose a product.&quot;); return; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      if (!isValidQty(qty)) { showError(&quot;Quantity must be a whole number from 1 to 20.&quot;); return; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      if (!agreed) { showError(&quot;Please tick the box to confirm your order.&quot;); return; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const total = Number(itemEl.value) * qty;"></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="      msg.textContent = &quot;Total: PHP &quot; + price * qty;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      msg.textContent = &quot;Thank you, &quot; + name.trim() + &quot;! Total: PHP &quot; + total;"></span></span></pre><p class="small">Green lines were added. Red lines were replaced.</p></details>
+  <h3>You are done when…</h3>
+  <div class="donebox"><label class="done"><input type="checkbox" data-k="s5-0"> <span>Every bad value above showed a clear message.</span></label><label class="done"><input type="checkbox" data-k="s5-1"> <span>A good order still shows the thank-you message.</span></label><label class="done"><input type="checkbox" data-k="s5-2"> <span>Run checks: all 7 tests pass.</span></label></div>
+</section>
+<div class="cp" id="cp4"></div>
+
+<section id="step6" class="step">
+  <div class="kicker">Step 6 of 10</div>
+  <h2>Make decisions: fees, payment and the receipt</h2>
+  <p class="lead">Business rules become if, else and switch.</p>
+  <div class="conn"><div class="cc it101"><div class="cl"><span class="chip it101">IT101 · Introduction to Computing</span></div><p><b>Business rules</b> found in the requirements become <b>decisions</b> in the flowchart (the diamonds) and then <b>if</b> statements in code. This is how analysis turns into design.</p></div><div class="cc it102"><div class="cl"><span class="chip it102">IT102 · IT Fundamentals</span></div><p>Real shops use <b>e-commerce</b> and <b>digital payments</b> such as GCash. The receipt is the system's <b>output</b> to the user. Output must be correct, complete and readable.</p></div><div class="cc it103"><div class="cl"><span class="chip it103">IT103 · Programming 1</span></div><p><b>Decisions</b>: <code>if / else</code>, <code>switch</code> with <code>break</code>, functions with parameters and <code>return</code>, template of joined strings, <code>Math.random()</code> for an order number.</p></div></div>
+  <h3>What to do</h3>
+  
+<p>The shop's rules, from your Step 0 plan:</p>
+<ul>
+  <li>Pickup is free.</li>
+  <li>Delivery costs PHP 40, <b>but</b> is free when the subtotal is PHP 500 or more.</li>
+  <li>Delivery needs an address. Pickup does not.</li>
+  <li>The receipt tells the customer how to pay.</li>
+</ul>
+<p>Read <code>deliveryFee(method, subtotal)</code>: it checks pickup first, then the 500 rule, and only then returns 40. Then read <code>paymentNote(payment)</code>: a <code>switch</code> picks a note, and each <code>case</code> ends with <code>break</code>.</p>
+<div class="callout bad"><strong class="t">Careful, this version has a hidden problem.</strong> The receipt is built with <code>msg.innerHTML</code> and shows the full mobile number. It works, but it is not safe. Before reading Step 8, try this: type <code>&lt;b&gt;Ana&lt;/b&gt;</code> as the name and place an order. What happens to the name?</div>
+
+  <div class="lab" data-src="6" data-h="760" data-title="Step 6 code · edit and run" data-tests="6" data-hint="add a third payment option in the HTML and a new &lt;code&gt;case&lt;/code&gt; in &lt;code&gt;paymentNote&lt;/code&gt;. Do not forget &lt;code&gt;break&lt;/code&gt;!"></div>
+  <details class="diff"><summary>What changed from Step 5? <span class="small">(45 lines)</span></summary><pre class="difflines"><span class="dl add"><i>+</i><span class="tpl" data-raw="  &lt;p class=&quot;small&quot;&gt;Pickup is free. Delivery is PHP 40, and FREE for orders of PHP 500 or more.&lt;/p&gt;"></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="    // ---- small helper functions (each one answers a yes/no question) ----"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    // ---- small helper functions (each one answers a question or returns a value) ----"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    function deliveryFee(method, subtotal) {"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      if (method === &quot;pickup&quot;) { return 0; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      if (subtotal &gt;= 500) { return 0; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      return 40;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    function paymentNote(payment) {"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      let note = &quot;&quot;;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      switch (payment) {"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        case &quot;cash&quot;:"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="          note = &quot;Please prepare the exact amount.&quot;;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="          break;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        case &quot;gcash&quot;:"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="          note = &quot;Send your payment to the shop&#x27;s GCash number and keep the screenshot.&quot;;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="          break;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        default:"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="          note = &quot;Please choose a payment method.&quot;;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      return note;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const method = document.querySelector(&#x27;input[name=&quot;method&quot;]:checked&#x27;).value;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const address = document.getElementById(&quot;address&quot;).value.trim();"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const payment = document.getElementById(&quot;payment&quot;).value;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      if (method === &quot;delivery&quot; &amp;&amp; isEmpty(address)) { showError(&quot;Please enter your delivery address.&quot;); return; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      if (payment === &quot;&quot;) { showError(&quot;Please choose a payment method.&quot;); return; }"></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="      const total = Number(itemEl.value) * qty;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const price = Number(itemEl.value);"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const itemName = itemEl.options[itemEl.selectedIndex].dataset.name;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const subtotal = price * qty;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const fee = deliveryFee(method, subtotal);"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const total = subtotal + fee;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const orderNo = &quot;OR-&quot; + (Math.floor(Math.random() * 9000) + 1000);"></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="      msg.textContent = &quot;Thank you, &quot; + name.trim() + &quot;! Total: PHP &quot; + total;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      msg.innerHTML ="></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        &quot;&lt;b&gt;Order &quot; + orderNo + &quot; received!&lt;/b&gt;&lt;br&gt;&quot; +"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        &quot;Name: &quot; + name.trim() + &quot;&lt;br&gt;&quot; +"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        &quot;Mobile: &quot; + mobile + &quot;&lt;br&gt;&quot; +"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        &quot;Item: &quot; + itemName + &quot; x &quot; + qty + &quot;&lt;br&gt;&quot; +"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        &quot;Subtotal: PHP &quot; + subtotal + &quot;&lt;br&gt;&quot; +"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        &quot;Delivery fee: PHP &quot; + fee + &quot;&lt;br&gt;&quot; +"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        &quot;Total: PHP &quot; + total + &quot;&lt;br&gt;&quot; +"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        (method === &quot;delivery&quot; ? &quot;Deliver to: &quot; + address + &quot;&lt;br&gt;&quot; : &quot;Pickup at the store&lt;br&gt;&quot;) +"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        paymentNote(payment);"></span></span></pre><p class="small">Green lines were added. Red lines were replaced.</p></details>
+  <h3>You are done when…</h3>
+  <div class="donebox"><label class="done"><input type="checkbox" data-k="s6-0"> <span>Delivery with a small order added PHP 40.</span></label><label class="done"><input type="checkbox" data-k="s6-1"> <span>Delivery with a big order (PHP 500 or more) was free.</span></label><label class="done"><input type="checkbox" data-k="s6-2"> <span>Delivery with no address showed an error.</span></label><label class="done"><input type="checkbox" data-k="s6-3"> <span>Run checks: all 11 tests pass.</span></label></div>
+</section>
+<div class="cp" id="cp5"></div>
+
+<section id="step7" class="step">
+  <div class="kicker">Step 7 of 10</div>
+  <h2>Make it smart: live total and hidden address</h2>
+  <p class="lead">The page reacts while the customer is still typing.</p>
+  <div class="conn"><div class="cc it101"><div class="cl"><span class="chip it101">IT101 · Introduction to Computing</span></div><p><b>User experience (UX).</b> Showing the total <em>before</em> pressing the button removes surprises. Hiding unneeded fields keeps the form short.</p></div><div class="cc it102"><div class="cl"><span class="chip it102">IT102 · IT Fundamentals</span></div><p>Phones are <b>event-driven</b>: they watch for taps, keys and gestures all the time. Your code does not run in a loop asking "did anything happen?". It waits for events.</p></div><div class="cc it103"><div class="cl"><span class="chip it103">IT103 · Programming 1</span></div><p><b>Events</b> <code>input</code> and <code>change</code>, the <code>hidden</code> property, and <b>refactoring</b>: one <code>getMethod()</code> function and one <code>refresh()</code> function used in many places.</p></div></div>
+  <h3>What to do</h3>
+  
+<p>Two new ideas:</p>
+<ol>
+  <li><code>form.addEventListener("input", refresh)</code> and <code>("change", refresh)</code>: every time anything in the form changes, <code>refresh()</code> runs. It updates the live total and shows or hides the address box.</li>
+  <li><code>getMethod()</code> returns <code>"pickup"</code> or <code>"delivery"</code>. Before, the same <code>querySelector</code> line was copied in several places. Now we write it once and reuse it. That is <b>refactoring</b>.</li>
+</ol>
+<p>Choose <b>Delivery</b>: the address box appears and the total gains PHP 40 (when under PHP 500). Choose <b>Pickup</b>: the address box hides again.</p>
+
+  <div class="lab" data-src="7" data-h="780" data-title="Step 7 code · edit and run" data-tests="7" data-hint="also show how many pesos are left to reach free delivery (PHP 500 minus the subtotal) when delivery is chosen."></div>
+  <details class="diff"><summary>What changed from Step 6? <span class="small">(22 lines)</span></summary><pre class="difflines"><span class="dl add"><i>+</i><span class="tpl" data-raw="    .live { margin: 14px 0 0; font-size: 20px; font-weight: bold; color: #142b59; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;p id=&quot;live&quot; class=&quot;live&quot;&gt;Total so far: PHP 0&lt;/p&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    function getMethod() {"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const checked = document.querySelector(&#x27;input[name=&quot;method&quot;]:checked&#x27;);"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      return checked ? checked.value : &quot;pickup&quot;;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    function currentTotal() {"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const price = Number(document.getElementById(&quot;item&quot;).value);"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const qty = Number(document.getElementById(&quot;qty&quot;).value);"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      if (!isValidQty(qty)) { return 0; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const subtotal = price * qty;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      return subtotal + deliveryFee(getMethod(), subtotal);"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    function refresh() {"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      document.getElementById(&quot;addressBox&quot;).hidden = getMethod() !== &quot;delivery&quot;;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      document.getElementById(&quot;live&quot;).textContent = &quot;Total so far: PHP &quot; + currentTotal();"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    form.addEventListener(&quot;input&quot;, refresh);"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    form.addEventListener(&quot;change&quot;, refresh);"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    refresh();"></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="      const method = document.querySelector(&#x27;input[name=&quot;method&quot;]:checked&#x27;).value;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      const method = getMethod();"></span></span></pre><p class="small">Green lines were added. Red lines were replaced.</p></details>
+  <h3>You are done when…</h3>
+  <div class="donebox"><label class="done"><input type="checkbox" data-k="s7-0"> <span>The address box shows only for Delivery.</span></label><label class="done"><input type="checkbox" data-k="s7-1"> <span>The live total changes when I change quantity, product or method.</span></label><label class="done"><input type="checkbox" data-k="s7-2"> <span>Run checks: all 14 tests pass.</span></label></div>
+</section>
+
+
+<section id="step8" class="step">
+  <div class="kicker">Step 8 of 10</div>
+  <h2>Protect it: privacy and safe output</h2>
+  <p class="lead">Collect less. Show less. Never let typed text become code.</p>
+  <div class="conn"><div class="cc it101"><div class="cl"><span class="chip it101">IT101 · Introduction to Computing</span></div><p><b>Ethics and the law.</b> The Philippines' <b>Data Privacy Act of 2012 (RA 10173)</b> says we must collect only what is needed, tell people why, and protect it. Responsible professionals do this by default.</p></div><div class="cc it102"><div class="cl"><span class="chip it102">IT102 · IT Fundamentals</span></div><p><b>Cybersecurity.</b> If a page puts typed text into the page as HTML, an attacker can type code instead of a name. This is called <b>cross-site scripting (XSS)</b>. Masking, limits and safe output are everyday protections.</p></div><div class="cc it103"><div class="cl"><span class="chip it103">IT103 · Programming 1</span></div><p><b>Safe output</b>: <code>textContent</code> instead of <code>innerHTML</code>, the string method <code>slice()</code> for masking, and HTML attributes <code>maxlength</code> and <code>autocomplete</code>.</p></div></div>
+  <h3>What to do</h3>
+  
+<p>This step makes four changes. Compare them with the green lines under the lab.</p>
+<ol>
+  <li><b>Collect less, limit input:</b> <code>maxlength</code> on name, mobile and address.</li>
+  <li><b>Tell people why:</b> a privacy note above the checkbox.</li>
+  <li><b>Show less:</b> <code>maskMobile("09123456789")</code> returns <code>0912***6789</code>.</li>
+  <li><b>Safe output:</b> the receipt uses <code>textContent</code> with <code>white-space: pre-line</code>, so line breaks work but typed tags never become real HTML.</li>
+</ol>
+<div class="callout good"><strong class="t">Demo: see the danger yourself.</strong> Type the name <code>&lt;b&gt;Ana&lt;/b&gt;</code> and place an order. In Step 6 the name turned bold, because the browser treated it as HTML. Now it stays exactly as typed. A harmless <code>&lt;b&gt;</code> is bold text, but the same trick can load harmful code.</div>
+<div class="callout warn"><strong class="t">Be honest about the limits.</strong> Masking on the receipt does not protect the number inside the form. Real systems also protect data when it is <em>sent</em> and <em>stored</em>. You will learn more about that in your security topics.</div>
+
+  <div class="lab" data-src="8" data-h="800" data-title="Step 8 code · edit and run" data-tests="8" data-hint="mask the name too, showing only the first letter and then stars (use &lt;code&gt;charAt(0)&lt;/code&gt; and &lt;code&gt;&quot;*&quot;.repeat(...)&lt;/code&gt;)."></div>
+  <details class="diff"><summary>What changed from Step 7? <span class="small">(34 lines)</span></summary><pre class="difflines"><span class="dl del"><i>-</i><span class="tpl" data-raw="    #msg { margin-top: 14px; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    #msg { margin-top: 14px; white-space: pre-line; }"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    .note { background: #fff4df; border-left: 4px solid #d18a16; border-radius: 6px;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="            padding: 10px 12px; font-size: 14px; }"></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="    &lt;input id=&quot;custName&quot; type=&quot;text&quot; placeholder=&quot;e.g. Juan Dela Cruz&quot; required&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;input id=&quot;custName&quot; type=&quot;text&quot; placeholder=&quot;e.g. Juan Dela Cruz&quot; maxlength=&quot;40&quot; autocomplete=&quot;name&quot; required&gt;"></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="    &lt;input id=&quot;mobile&quot; type=&quot;tel&quot; placeholder=&quot;09123456789&quot; required&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;input id=&quot;mobile&quot; type=&quot;tel&quot; inputmode=&quot;numeric&quot; maxlength=&quot;11&quot; autocomplete=&quot;tel&quot; placeholder=&quot;09123456789&quot; required&gt;"></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="      &lt;textarea id=&quot;address&quot; rows=&quot;2&quot; placeholder=&quot;Purok, barangay, landmark&quot;&gt;&lt;/textarea&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      &lt;textarea id=&quot;address&quot; rows=&quot;2&quot; maxlength=&quot;120&quot; autocomplete=&quot;street-address&quot; placeholder=&quot;Purok, barangay, landmark&quot;&gt;&lt;/textarea&gt;"></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="    &lt;label class=&quot;choice&quot;&gt;&lt;input id=&quot;agree&quot; type=&quot;checkbox&quot;&gt; I confirm my order details are correct.&lt;/label&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;p class=&quot;note&quot;&gt;🔒 Privacy note: we collect only your name, mobile number and address, and only to prepare this order (Data Privacy Act of 2012, RA 10173). Your mobile number is hidden on the receipt.&lt;/p&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    &lt;label class=&quot;choice&quot;&gt;&lt;input id=&quot;agree&quot; type=&quot;checkbox&quot;&gt; I read the privacy note and confirm my order details are correct.&lt;/label&gt;"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    function maskMobile(text) {"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      return text.slice(0, 4) + &quot;***&quot; + text.slice(-4);"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="    }"></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="      msg.innerHTML ="></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="        &quot;&lt;b&gt;Order &quot; + orderNo + &quot; received!&lt;/b&gt;&lt;br&gt;&quot; +"></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="        &quot;Name: &quot; + name.trim() + &quot;&lt;br&gt;&quot; +"></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="        &quot;Mobile: &quot; + mobile + &quot;&lt;br&gt;&quot; +"></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="        &quot;Item: &quot; + itemName + &quot; x &quot; + qty + &quot;&lt;br&gt;&quot; +"></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="        &quot;Subtotal: PHP &quot; + subtotal + &quot;&lt;br&gt;&quot; +"></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="        &quot;Delivery fee: PHP &quot; + fee + &quot;&lt;br&gt;&quot; +"></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="        &quot;Total: PHP &quot; + total + &quot;&lt;br&gt;&quot; +"></span></span>
+<span class="dl del"><i>-</i><span class="tpl" data-raw="        (method === &quot;delivery&quot; ? &quot;Deliver to: &quot; + address + &quot;&lt;br&gt;&quot; : &quot;Pickup at the store&lt;br&gt;&quot;) +"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="      msg.textContent ="></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        &quot;Order &quot; + orderNo + &quot; received!\n&quot; +"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        &quot;Name: &quot; + name.trim() + &quot;\n&quot; +"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        &quot;Mobile: &quot; + maskMobile(mobile) + &quot;\n&quot; +"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        &quot;Item: &quot; + itemName + &quot; x &quot; + qty + &quot;\n&quot; +"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        &quot;Subtotal: PHP &quot; + subtotal + &quot;\n&quot; +"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        &quot;Delivery fee: PHP &quot; + fee + &quot;\n&quot; +"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        &quot;Total: PHP &quot; + total + &quot;\n&quot; +"></span></span>
+<span class="dl add"><i>+</i><span class="tpl" data-raw="        (method === &quot;delivery&quot; ? &quot;Deliver to: &quot; + address + &quot;\n&quot; : &quot;Pickup at the store\n&quot;) +"></span></span></pre><p class="small">Green lines were added. Red lines were replaced.</p></details>
+  <h3>You are done when…</h3>
+  <div class="donebox"><label class="done"><input type="checkbox" data-k="s8-0"> <span>The receipt shows the mobile as 0912***6789.</span></label><label class="done"><input type="checkbox" data-k="s8-1"> <span>A name like &lt;b&gt;Ana&lt;/b&gt; appears exactly as typed.</span></label><label class="done"><input type="checkbox" data-k="s8-2"> <span>Run checks: all 3 tests pass.</span></label></div>
+</section>
+<div class="cp" id="cp6"></div>
+
+
+<section id="step9" class="step">
+  <div class="kicker">Step 9 of 10</div>
+  <h2>Test it like a professional</h2>
+  <p class="lead">Your code runs 16 automatic tests, the same kind a tester would try by hand.</p>
+  <div class="conn">
+    <div class="cc it101"><div class="cl"><span class="chip it101">IT101 · Introduction to Computing</span></div><p><b>Testing levels:</b> <em>unit</em> (one function), <em>integration</em> (parts together), <em>system</em> (the whole product) and <em>user acceptance</em> (real users agree). A <b>test case</b> has an input and an expected result.</p></div>
+    <div class="cc it102"><div class="cl"><span class="chip it102">IT102 · IT Fundamentals</span></div><p><b>Troubleshooting:</b> find the symptom, guess the cause, change one thing, test again. Never change five things at once.</p></div>
+    <div class="cc it103"><div class="cl"><span class="chip it103">IT103 · Programming 1</span></div><p><b>Debugging:</b> read the message, check the spelling of ids, and test <em>boundary values</em> (0, 1, 20, 21, 499, 500).</p></div>
+  </div>
+  <p>The editor below starts with the final code from Step 8 (it keeps your changes on this phone). Press <b>Run all 16 tests</b>. Each test fills the form like a customer, presses Place order, and reads the result.</p>
+  <div class="lab work" data-src="8" data-h="640" data-key="work" data-title="My Project · final code" data-tests="all" data-work="1" data-hint="Everything you change here is saved to your account. Use Download .html in Step 10 to keep a copy."></div>
+  <div class="testsum" id="testsum" hidden></div>
+  <div class="badge" id="badge" hidden>
+    <div class="b-top">★ BUILDER BADGE</div>
+    <div class="b-name" id="bName"></div>
+    <div class="b-shop" id="bShop"></div>
+    <div class="b-row"><span>Tests passed</span><b id="bScore"></b></div>
+    <div class="b-row"><span>Date</span><b id="bDate"></b></div>
+    <div class="b-row"><span>Courses</span><b>IT101 · IT102 · IT103</b></div>
+    <p class="small">Take a screenshot of this badge for your submission.</p>
+  </div>
+  <h3>Break it on purpose</h3>
+  <p>Great testers also know why a test fails. In the editor above, make <b>one</b> change at a time, press <b>Run all 16 tests</b>, and see which test notices. Then undo the change.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Change this</th><th>Which test should fail?</th></tr>
+    <tr><td>In <code>isEmpty</code>, delete <code>.trim()</code></td><td>T4 (a name of only spaces)</td></tr>
+    <tr><td>Change <code>return 40;</code> to <code>return 50;</code></td><td>T2 and T16</td></tr>
+    <tr><td>Change <code>startsWith("09")</code> to <code>startsWith("08")</code></td><td>Almost everything. Why?</td></tr>
+    <tr><td>In the receipt, change <code>msg.textContent =</code> to <code>msg.innerHTML =</code></td><td>T13</td></tr>
+    <tr><td>Change <code>subtotal &gt;= 500</code> to <code>subtotal &gt; 500</code></td><td>None. Our tests do not hit exactly 500. What test would you add?</td></tr>
+  </table></div>
+  <details class="think"><summary>Think: why can the last change slip through?</summary><div>The tests try some values, but not every value. Testing can show that bugs exist, but it cannot prove there are none. That is why testers add boundary cases such as exactly 500.</div></details>
+</section>
+
+<section id="step10" class="step">
+  <div class="kicker">Step 10 of 10</div>
+  <h2>Launch and share</h2>
+  <p class="lead">Right now your form lives on your phone. Let's see how it would reach customers.</p>
+  <div class="conn">
+    <div class="cc it101"><div class="cl"><span class="chip it101">IT101 · Introduction to Computing</span></div><p><b>Implementation and maintenance.</b> Ways to switch: <em>direct</em>, <em>parallel</em>, <em>pilot</em> (one place first) or <em>phased</em>. After launch, systems need <b>maintenance</b>: fixes and improvements.</p></div>
+    <div class="cc it102"><div class="cl"><span class="chip it102">IT102 · IT Fundamentals</span></div><p><b>Networks.</b> A phone (<b>client</b>) asks a <b>server</b> for a page through the internet. The page has an address (URL) and the server is found through a domain name.</p></div>
+    <div class="cc it103"><div class="cl"><span class="chip it103">IT103 · Programming 1</span></div><p><b>Your finished file.</b> One <code>.html</code> file holds your HTML, CSS and JavaScript. Anyone can open it in a browser.</p></div>
+  </div>
+  <div class="cs">
+    <div class="cs-box">📱<b>Client</b><small>your phone and its browser</small></div>
+    <div class="cs-ar">⇄<small>internet</small></div>
+    <div class="cs-box">🖥️<b>Server</b><small>stores your .html file (web hosting)</small></div>
+  </div>
+  <div class="callout warn"><strong class="t">Be honest about what this form does not do yet.</strong> It checks and shows an order, but it does <b>not</b> send the order to the shop, store it, or check it again on a server. A real shop needs server-side code and a database. Anyone could also change JavaScript on their own phone, so a server must always check again. That is for your next courses.</div>
+  <h3>Keep your work</h3>
+  <p>These buttons use the code in the <b>My Project</b> editor from Step 9.</p>
+  <div class="cp-actions">
+    <button class="btn" type="button" data-act="download">⬇ Download .html</button>
+    <button class="btn alt" type="button" data-act="share">↗ Share file</button>
+    <button class="btn alt" type="button" data-act="copy">Copy code</button>
+  </div>
+  <p id="actmsg" class="small" role="status"></p>
+  <h3>Roll it out like a professional</h3>
+  <ol>
+    <li><b>Pilot:</b> let one small group (your family store, one classmate) use the form for a week.</li>
+    <li><b>Collect feedback:</b> what confused them? Which message was unclear?</li>
+    <li><b>Maintain:</b> fix the problems, add what they ask for, and test again with the 16 tests.</li>
+  </ol>
+</section>
+<div class="cp" id="cp7"></div>
+
+<section id="finish" class="step">
+  <div class="kicker">Finish</div>
+  <h2>Look at what you built</h2>
+  <p>Every row below is a step you completed. Notice that no single course could have built this alone.</p>
+  <div class="tablewrap"><table class="matrix">
+    <tr><th>Step</th><th><span class="chip it101">IT101</span></th><th><span class="chip it102">IT102</span></th><th><span class="chip it103">IT103</span></th></tr>
+    <tr><th>0 · Plan</th><td>SDLC: requirements, flowchart, wireframe</td><td>Who the users are, which devices, what data</td><td>Decide the inputs, rules and outputs</td></tr><tr><th>1 · Skeleton</th><td>Application software and files</td><td>Browser, operating system, file extensions</td><td>HTML structure: head, body, list</td></tr><tr><th>2 · Controls</th><td>Input of Input → Process → Output</td><td>Input devices and data types</td><td>Form controls, labels, radio groups</td></tr><tr><th>3 · Style</th><td>User interface design</td><td>Small screens and touch devices</td><td>CSS selectors and the box model</td></tr><tr><th>4 · Compute</th><td>Process step, algorithm</td><td>Text vs numbers, CPU follows instructions</td><td>DOM, events, Number(), textContent</td></tr><tr><th>5 · Validate</th><td>Data quality, GIGO</td><td>Input checking as basic security</td><td>Functions returning true/false, if, trim()</td></tr><tr><th>6 · Decide</th><td>Business rules to decisions</td><td>E-commerce and digital payments</td><td>if/else, switch, return values</td></tr><tr><th>7 · Smart</th><td>User experience</td><td>Event-driven computing</td><td>input/change events, refactoring</td></tr><tr><th>8 · Protect</th><td>Ethics, Data Privacy Act</td><td>Cybersecurity: XSS, masking</td><td>textContent vs innerHTML, slice()</td></tr><tr><th>9 · Test</th><td>Testing levels, test cases</td><td>Troubleshooting</td><td>Debugging, boundary values</td></tr><tr><th>10 · Launch</th><td>Deployment and maintenance</td><td>Networks, client-server, web hosting</td><td>Sharing and downloading your .html</td></tr>
+  </table></div>
+  <h3>Submit your work</h3>
+  <p>Your instructor can already see your saved progress. Still, open the <b>Google Form link provided by your instructor</b> and submit these four things:</p>
+  <ol>
+    <li>Your <b>working form</b>: the downloaded <code>.html</code> file, or a screenshot of a successful order receipt.</li>
+    <li>A <b>screenshot of your Builder Badge</b> from Step 9.</li>
+    <li>A <b>photo of your paper plan</b> from Step 0.</li>
+    <li>A <b>short reflection (3 sentences)</b>: Which step was hardest? Which course helped you most in that step? What would you add next?</li>
+  </ol>
+  <div class="callout good"><strong class="t">No computer, no problem.</strong> Everything on this page works on a phone. If a download does not work on your phone, take screenshots instead. They are accepted.</div>
+</section>
+</main>
+<footer>Opol Community College · IT101 · IT102 · IT103 · Build Your First Web Form. Your progress and code are saved to your account.</footer>
+  </div>
+
+  <div class="pane" id="pane-lab" hidden><div id="labroot"></div></div>
+
+  <div class="pane" id="pane-me" hidden>
+    <main>
+      <section>
+        <div class="kicker">My account</div>
+        <h2>Hello!</h2>
+        <div id="meBox"></div>
+        <div class="cp-actions" style="margin-top:14px">
+          <button class="btn" id="btnSync" type="button">Save now</button>
+          <button class="btn alt" id="btnExport" type="button">Download my work (.json)</button>
+          <button class="btn gray" id="btnLogout" type="button">Log out</button>
+        </div>
+        <p class="small" id="meMsg" role="status"></p>
+      </section>
+      <section>
+        <h3 style="margin-top:0">Change password</h3>
+        <label class="mefield"><span id="pwOldLbl">Old password</span><input id="pwOld" type="password" autocomplete="current-password"></label>
+        <label class="mefield">New password (6 or more characters)<input id="pwNew" type="password" autocomplete="new-password"></label>
+        <div class="cp-actions"><button class="btn alt" id="btnPw" type="button">Change password</button></div>
+        <p class="small" id="pwMsg" role="status"></p>
+      </section>
+      <section>
+        <h3 style="margin-top:0">About your data</h3>
+        <ul class="small">
+          <li>Saved: your name, section, username, an encrypted form of your password, your guide progress and the code you write in the Code Lab.</li>
+          <li>Who can see it: you and your instructor. It is used only for this class.</li>
+          <li>Your password is never stored as plain text, and nobody (not even your instructor) can read it. A forgotten password is reset, not recovered.</li>
+          <li>Ask your instructor if you want your account deleted.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="/vendor/codemirror/codemirror.js" defer></script>
+<script src="/vendor/codemirror/xml.js" defer></script>
+<script src="/vendor/codemirror/javascript.js" defer></script>
+<script src="/vendor/codemirror/css.js" defer></script>
+<script src="/vendor/codemirror/htmlmixed.js" defer></script>
+<script src="/vendor/codemirror/closebrackets.js" defer></script>
+<script src="/vendor/codemirror/closetag.js" defer></script>
+<script src="/vendor/codemirror/matchbrackets.js" defer></script>
+<script src="/vendor/codemirror/active-line.js" defer></script>
+<script src="/assets/preview.js" defer></script>
+<script src="/assets/wftests.js" defer></script>
+<script src="/assets/data.js" defer></script>
+<script src="/assets/guide.js" defer></script>
+<script src="/assets/lab.js" defer></script>
+<script src="/assets/shell.js" defer></script>
+</body>
+</html>
